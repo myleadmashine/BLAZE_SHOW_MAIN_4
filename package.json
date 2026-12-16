@@ -1,0 +1,12 @@
+{
+  "name": "blaze-show-main-4",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BLAZE SHOW MAIN 4 — standalone landing page for GitHub Pages",
+  "type": "module",
+  "scripts": {
+    "build": "python scripts/build_site.py",
+    "verify": "python scripts/verify_site.py",
+    "test": "node --test tests/blaze-main-4.test.mjs tests/blaze.test.mjs"
+  }
+}
