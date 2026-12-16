@@ -1,0 +1,72 @@
+name: Build, verify and deploy BLAZE_SHOW_MAIN_4 to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: blaze-show-main-4-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build standalone static site
+        run: python scripts/build_site.py
+
+      - name: Verify standalone site and root index.html
+        run: |
+          test -f dist/index.html
+          python scripts/verify_site.py
+
+      - name: Run node tests
+        run: node --test tests/blaze-main-4.test.mjs tests/blaze.test.mjs
+
+      - name: Ensure Pages artifact root is index.html
+        run: |
+          test -f dist/index.html
+          test ! -e dist/campaigns
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+          retention-days: 1
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
