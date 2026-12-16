@@ -9,7 +9,7 @@
 «Повора», батыры и танцевальные номера. Интерактив на свадьбу, корпоратив и юбилей.
 Проверьте дату и подберите программу.
 
-Canonical: `https://myleadmashine.github.io/BLAZE_SHOW_MAIN/campaigns/blaze-show-main-4/`.
+Canonical: `https://myleadmashine.github.io/BLAZE_SHOW_MAIN_4/`.
 
 ## Кластеры
 

@@ -1,27 +1,37 @@
 # BLAZE SHOW MAIN 4 — WORKLOG
 
 Updated: 2026-12-16
-Status: Addendum №2 implemented, rebuilt and verified. v4 is not committed or
-published; publishing requires separate owner approval.
+Status: standalone v4 site published on GitHub Pages at
+https://myleadmashine.github.io/BLAZE_SHOW_MAIN_4/
 
 ## Current state
 
-- Repository: `myleadmashine/BLAZE_SHOW_MAIN`
-- Working branch: `blaze-main-4` (starting commit `9b5a714`)
-- v4 page: `site-src/campaigns/blaze-show-main-4/`
-- v4 media: `site-src/assets/media/blaze-main-4/`
-- v4 marketing: `marketing/blaze-show-main-4/`
-- `main` and `blaze-show-main-3` have not been modified.
-- v4 has not been merged, committed or published. Working-tree changes and
-  regenerated `deploy-parts/` are intentionally uncommitted.
+- Repository: `myleadmashine/BLAZE_SHOW_MAIN_4` (public, separate from
+  `myleadmashine/BLAZE_SHOW_MAIN`).
+- Published branch: `blaze-main-4` → PR #1 → `main`.
+- PR #1: https://github.com/myleadmashine/BLAZE_SHOW_MAIN_4/pull/1
+  (merged; merge commit `dc83b229e1b991e696720dccf59a7d7ac6e265d1`).
+- Public URL: https://myleadmashine.github.io/BLAZE_SHOW_MAIN_4/
+  (`index.html` in the artifact root; no `/campaigns/` route).
+- GitHub Pages: `build_type: workflow`, source `main` `/`; deployment
+  `8595920126` (sha `dc83b229e1`) — **success**.
+- CI: PR run `49768985513` — success (deploy skipped for PR); push/main run
+  `49769157026` — completed/success (build and deploy jobs success).
+- Standalone project layout: `index.html`, `privacy.html`, `404.html`,
+  `robots.txt`, `sitemap.xml`, `.nojekyll`, `assets/`, `marketing/`,
+  `scripts/`, `tests/`, `.github/workflows/pages.yml`.
+- Old repository `myleadmashine/BLAZE_SHOW_MAIN`, its `main` and
+  `blaze-show-main-3` were not modified. v4 was published only from the new
+  standalone repository.
 
 ## Addendum №2 — implemented refinements
 
 ### First screen and offer
 
-- Hero left visual is the original 9:16 poster `bollywood-vertical-poster.webp`
+- Hero left visual is the original 9:16 poster
+  `assets/media/blaze-main-4/01-bollywood/bollywood-vertical-poster.webp`
   (`0 Звёзды Болливуда 9x16`); the player uses a distinct real photo
-  `photos/bollywood/1.webp` as its poster.
+  `assets/media/blaze-main-4/photos/bollywood/1.webp` as its poster.
 - Hero carousel: 3 videos (Wistia `fh3sidioha`, Drive battle and flashmob).
   Thumbnails stay under the player; player height does not jump on switch.
 - Hero mini-form has 3 fields (date, event type, guest count), a button and a
@@ -31,7 +41,8 @@ published; publishing requires separate owner approval.
 - Three hero advantages, offer explanation and CTA hierarchy preserved.
 - Prices: BLAZE SILVER — от 125 000 ₸ (three dance numbers — 375 000 ₸),
   BLAZE GOLD — 899 000 ₸, BLAZE PLATINUM — от 2 500 000 ₸. No discount
-  mechanism or discount copy.
+  mechanism or discount copy; discount wording was also removed from
+  `404.html`.
 - GORA 5U is written as the project 5U formulation (Useful, Urgent, Unique,
   Ultra-specific, User-friendly) because no exact external definition exists;
   the “salad price” appears only as a hypothesis in marketing docs.
@@ -40,7 +51,7 @@ published; publishing requires separate owner approval.
 
 ### Video
 
-- Added `video-manager.js` with one active player on the page.
+- `assets/js/video-manager.js` keeps one active player on the page.
 - Wistia Aurora (`player.js`, `<wistia-player>`), YouTube IFrame API
   (`enablejsapi=1`, `origin`, `playsinline=1`) and Drive preview iframes.
 - Controls are outside the players; titles/thumbnails are not masked.
@@ -110,10 +121,11 @@ published; publishing requires separate owner approval.
 
 ### Gallery
 
-- 102 real gallery photos rendered from `gallery-data.js` (generated from
-  `media-manifest.json`); counts: Bollywood 7, Flash-table 8, Carnival 4,
-  Povara 2, Repeat 3, Batyrs 13, Kazakh 3, Rukh 12, Classical 6, Antre 11,
-  Barocco 5, Latina 14, Spanish 10, Lezginka 2, Boogie-Woogie 2.
+- 102 real gallery photos rendered from `assets/js/gallery-data.js` (generated
+  from `assets/media/blaze-main-4/media-manifest.json`); counts: Bollywood 7,
+  Flash-table 8, Carnival 4, Povara 2, Repeat 3, Batyrs 13, Kazakh 3, Rukh 12,
+  Classical 6, Antre 11, Barocco 5, Latina 14, Spanish 10, Lezginka 2,
+  Boogie-Woogie 2.
 - 16 filters: «Все» + 15 categories.
 - Masonry via CSS `columns` (4 at 1440/1280, 3 at 1024/768, 2 at 390); cards
   carry real `width`/`height` attributes; zero-height cards eliminated.
@@ -125,9 +137,9 @@ published; publishing requires separate owner approval.
 
 ### Analytics and tracking
 
-- Separate `tracking.js` for v4 with intentionally empty ID placeholders:
-  GTM, GA4, Google Ads + label, Meta Pixel, Yandex Metrika, Direct goal
-  prefix, Clarity, Webvisor.
+- Separate `assets/js/tracking.js` for v4 with intentionally empty ID
+  placeholders: GTM, GA4, Google Ads + label, Meta Pixel, Yandex Metrika,
+  Direct goal prefix, Clarity, Webvisor.
 - `window.BlazeTracking` queue + `blaze:track` event dispatch; `app.js` calls
   `window.BlazeTracking?.log`. No real counters are loaded while IDs are empty.
 - Queue verified end to end: `page_view`, `quiz_view`, `first_screen_view`,
@@ -136,19 +148,40 @@ published; publishing requires separate owner approval.
   `quiz_complete`, `bride_groom_data`; `whatsapp_transition`, `phone_click`
   handlers are wired in `app.js`.
 
+### Standalone assembly and shared config
+
+- Publishable files were moved to the repository root of the standalone
+  project: `index.html` at the artifact root, `assets/` beside it; JS media
+  paths are document-relative (`assets/media/...`), CSS keeps `../media/...`
+  relative to `assets/css/`.
+- Shared contacts config is the minimal `assets/js/site-config.js`
+  (`window.BLAZE_CONFIG`: real phone/WhatsApp/Instagram, empty analytics
+  placeholders, new site URL); v4 content remains in `assets/js/config.js`
+  (`window.BLAZE_MAIN4_CONFIG`).
+- Canonical, OG/Twitter URLs, JSON-LD, `robots.txt` and `sitemap.xml` use only
+  `https://myleadmashine.github.io/BLAZE_SHOW_MAIN_4/`; `privacy.html` and
+  `404.html` link `assets/css/site.css` and stay inside the standalone site.
+- `scripts/build_site.py` assembles `dist/` (publishable files only) and checks
+  required files, forbidden paths and root `index.html`; `scripts/verify_site.py`
+  performs static/SEO/asset/data checks.
+- `.github/workflows/pages.yml` builds and verifies `dist/`, runs Node tests,
+  uploads `dist/` as the Pages artifact, and deploys (deploy skipped on PRs).
+
 ### Marketing package
 
-- Created/updated marketing files in `marketing/blaze-show-main-4/`:
-  `01-audience-segments.md`, `02-offer-positioning.md`,
-  `03-landing-structure-v4.md`, `04-copy-deck-v4.md`,
-  `05-seo-semantics-v4.md`, `06-quiz-and-lead-flow-v4.md`,
-  `07-media-and-content-map-v4.md`, `08-advertising-plan-v4.md`,
-  `09-unit-economics-v4.md`, `09-media-inventory-v4.csv`,
-  `10-content-plan-v4.md`, `11-test-and-qa-report-v4.md`,
-  `12-publishing-checklist-v4.md`, `13-tracking-plan-v4.md`.
-- `09-media-inventory-v4.csv` replaces the old `media-inventory-v4.csv`
-  name (122 rows, 16,551 bytes). `07-media-and-content-map-v4.md` points to
-  the actual manifest path `site-src/assets/media/blaze-main-4/media-manifest.json`.
+- Preserved in `marketing/`: `01-audience-segments.md`,
+  `02-offer-positioning.md`, `03-landing-structure-v4.md`,
+  `04-copy-deck-v4.md`, `05-seo-semantics-v4.md`,
+  `06-quiz-and-lead-flow-v4.md`, `07-media-and-content-map-v4.md`,
+  `08-advertising-plan-v4.md`, `09-unit-economics-v4.md`,
+  `09-media-inventory-v4.csv`, `10-content-plan-v4.md`,
+  `11-test-and-qa-report-v4.md`, `12-publishing-checklist-v4.md`,
+  `13-tracking-plan-v4.md`.
+- `09-media-inventory-v4.csv` has 122 rows (123 lines with header).
+  `07-media-and-content-map-v4.md` points to
+  `assets/media/blaze-main-4/media-manifest.json`.
+- `05-seo-semantics-v4.md`, `11-test-and-qa-report-v4.md` and this WORKLOG now
+  contain the standalone repository/publication status and URL.
 
 ## Media source and audit
 
@@ -173,19 +206,24 @@ Audit notes preserved from the source review:
 
 ## Verification (final run, 2026-12-16)
 
-- `node --check` on all 7 v4 JS files — OK.
-- `node --test tests/blaze-main-4.test.mjs tests/blaze.test.mjs` — **42/42**
-  passed (10 v4 + 32 legacy).
-- `python scripts/build_site.py` — **build OK**: 3882 parts × ≤10000 chars,
-  archive 29,114,544 bytes,
-  sha256 `6ae7af585f8beb5f4ddd2e355928a0efd20713188e194708797cee4966a7fbd6`,
-  site 320 files, `app.js` 37,227 bytes.
+- `node --check` on all 8 JS files — OK.
+- `node --test tests/blaze-main-4.test.mjs tests/blaze.test.mjs` — **23/23**
+  passed (17 v4 + 6 environment tests).
+- `python scripts/build_site.py` — **build OK**: 192 files in `dist/`,
+  25,207,206 bytes, sha256
+  `b0ac6b6314416ada5d0a7fa54f4a30dd55e3fbd7a5b7aaab6b34fee8e747d296`;
+  `dist/index.html` 43,051 bytes at the artifact root.
 - `python scripts/verify_site.py` — **verify OK**.
-  - `Рух`/`Barocco` are allowed only in v4 campaign/media; other legacy
-    forbidden phrases are still checked in v4 in both `verify_site.py` and
-    `tests/blaze.test.mjs`.
-- Playwright (real Chrome, headless) at 1440×950 and widths
-  1440/1280/1024/768/390:
+- GitHub Actions:
+  - PR run `49768985513` — success (build job success, deploy skipped).
+  - push/main run `49769157026` — completed/success (build job
+    `153323177850` success, deploy job `153323346231` success).
+- GitHub Pages deployment `8595920126` — **success**, environment_url
+  `https://myleadmashine.github.io/BLAZE_SHOW_MAIN_4/`.
+- Public HTTP checks: root `/` — 200 (43,051 bytes, HTML), `privacy.html`,
+  `robots.txt`, `sitemap.xml`, CSS, JS, OG image, hero poster and logo — 200.
+- Playwright (real Chrome, headless) against the public URL at 1440×950 and
+  widths 1440/1280/1024/768/390:
   - no horizontal overflow at any width (scrollWidth == clientWidth);
   - 102/102 gallery images, 6/6 logos, 2/2 Povara, 3/3 Ruh, 5/5 reviews
     loaded, 0 failed requests;
@@ -204,9 +242,12 @@ Audit notes preserved from the source review:
     `уточним позже` with no tamga line;
   - tracking queue contains all expected events; all tracking IDs remain
     empty;
-  - 0 console errors (`console.error`, `pageerror`), 0 network 4xx/5xx.
-- Screenshots reviewed: 1440×950 and 390×844 hero, Ruh section at 1440, 768
-  and 390. Details and numbers are in `11-test-and-qa-report-v4.md`.
+  - 0 console errors (`console.error`, `pageerror`), 0 network 4xx/5xx in main,
+    mobile skip and privacy scenarios;
+  - `privacy.html`: canonical new URL, back link `index.html#top`, 0 errors.
+- Screenshots saved during the public run: hero 1440×950, Ruh 1440, mobile
+  390×844 hero and result. Details and exact numbers are in
+  `11-test-and-qa-report-v4.md`.
 
 ## Remaining blockers / decisions
 
@@ -221,23 +262,25 @@ Audit notes preserved from the source review:
 6. India is limited to confirmed facts (October 2023 Embassy reception at ITC
    Maurya, New Delhi; Taj Mahal as a separate trip).
 7. Tracking IDs are empty placeholders; they must be filled with confirmed
-   values before publishing.
-8. v4 is not published, merged or committed. Owner approval is required before
-   publishing; `main` and `blaze-show-main-3` remain untouched.
+   values when real counters are connected. The site is published with empty
+   IDs by design, and the analytics event queue works.
+8. Nothing from the old repository was published; `myleadmashine/BLAZE_SHOW_MAIN`
+   remains untouched.
 
-## Changed / new files (working tree)
+## Key files in the standalone repository
 
-Source and config:
-
-- `site-src/campaigns/blaze-show-main-4/`: `config.js`, `index.html`,
-  `app.js`, `quiz.js`, `styles.css` (modified); `gallery-data.js`,
-  `video-manager.js`, `tracking.js`, `batyr-clans.js` (new).
-- `site-src/assets/media/blaze-main-4/`: `media-manifest.json`,
-  `og-blaze-main-4.jpg`, `README.md` (updated) plus optimized media copies
-  and logos under `photos/`, `01-bollywood/`, `logos/`.
-- `tests/blaze-main-4.test.mjs`, `tests/blaze.test.mjs`,
-  `scripts/verify_site.py` (modified).
-- `marketing/blaze-show-main-4/`: 13 numbered documents, inventory CSV and
-  this WORKLOG (old `media-inventory-v4.csv` removed/renamed).
-- `site/` and `deploy-parts/` were regenerated by `build_site.py`; they are
-  build artifacts and must not be committed/deployed without approval.
+- Root pages: `index.html`, `privacy.html`, `404.html`, `robots.txt`,
+  `sitemap.xml`, `.nojekyll`.
+- Source/config: `assets/css/styles.css`, `assets/css/site.css`,
+  `assets/js/site-config.js`, `assets/js/config.js`, `assets/js/app.js`,
+  `assets/js/quiz.js`, `assets/js/gallery-data.js`,
+  `assets/js/video-manager.js`, `assets/js/tracking.js`,
+  `assets/js/batyr-clans.js`.
+- Media: `assets/media/blaze-main-4/` (`photos/`, `01-bollywood/`, `logos/`,
+  `03-carnival/`, `12-india/`, `media-manifest.json`, `og-blaze-main-4.jpg`),
+  `assets/media/blaze-logo.webp`, `assets/media/poster-shorts-01..06.webp`.
+- Build/verify/CI: `scripts/build_site.py`, `scripts/verify_site.py`,
+  `.github/workflows/pages.yml`, `tests/blaze-main-4.test.mjs`,
+  `tests/blaze.test.mjs`, `package.json`, `README.md`, `.gitignore`.
+- Marketing: `marketing/01-…`–`13-…`, `09-media-inventory-v4.csv`,
+  `11-test-and-qa-report-v4.md`, `WORKLOG_V4.md`.

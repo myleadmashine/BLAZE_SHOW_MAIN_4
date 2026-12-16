@@ -4,7 +4,7 @@
 
 Google Drive `1VWLLrqmNQ9BnQ6xGdQt6gxuiR9TuUq0e` («Фото с лого BLAZE»).
 Оригиналы скачаны, оптимизированные копии — WebP. Полная построчная карта:
-`09-media-inventory-v4.csv` и `site-src/assets/media/blaze-main-4/media-manifest.json`.
+`09-media-inventory-v4.csv` и `assets/media/blaze-main-4/media-manifest.json`.
 
 ## Галерея
 
