@@ -1056,3 +1056,62 @@ p { margin: 0 0 1em; }
   .hero-poster-card{max-width:220px;justify-self:center}
   .hero-player-wrap{max-width:100%;justify-self:stretch}
 }
+
+/* ===== Правки после просмотра владельцем: плееры, типографика, Индия ===== */
+:root{--body-copy:clamp(1.1rem,.9rem + .35vw,1.16rem)}
+body{font-size:var(--body-copy)}
+.hero-split .hero-utp{font-size:clamp(1.2rem,1rem + .7vw,1.55rem);line-height:1.4}
+.hero-split .hero-lead{max-width:680px;color:rgba(248,240,228,.88);font-size:var(--body-copy);line-height:1.65}
+.hero-advantages strong{font-size:.96rem;line-height:1.3}
+.hero-advantages span{font-size:.86rem;line-height:1.5}
+.hero-video-caption{margin-top:14px;font-size:.94rem;line-height:1.55;color:rgba(248,240,228,.76)}
+
+/* один вертикальный плеер: постер внутри, три ролика под ним */
+.hero-media-inner{display:grid;grid-template-columns:1fr;gap:0;max-width:392px;margin-inline:auto}
+.hero-player-wrap{width:100%;max-width:392px;justify-self:center}
+.hero-video-stage .player-frame{width:100%}
+.hero-video-stage .player-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;overflow:visible;padding:0}
+.hero-video-stage .player-thumb{width:100%;height:auto;aspect-ratio:9/16;flex:none}
+.hero-video-stage .player-thumb img{object-position:center 38%}
+
+/* один горизонтальный плеер 16:9: постер внутри, два ролика под ним */
+.show-wide-grid{display:grid;grid-template-columns:1fr;gap:0}
+.show .video-stage{width:100%;max-width:1120px;margin-inline:auto}
+#show-video .player-thumbs{grid-template-columns:repeat(2,1fr);gap:12px}
+#show-video .player-thumb{aspect-ratio:16/9}
+
+/* подписи и основной текст крупнее */
+.section-note,.section-note.light,.intl-lead,.offer-lead,.offer-sub,.offer-benefits article p,
+.stage-card-body p,.stage-note,.mini-card p,.carnival-lead,.povara-copy p,.ruh-copy p,
+.booking p,.booking-list li,.deposit-card p,.quiz-lead,.quiz-points li,.faq-list p,
+.package-description,.package-list li,.package-footnote,.final-lead,.scenario-grid p,
+.accent-list li,.batyr-copy .micro-note,.india-proof .section-note{font-size:var(--body-copy);line-height:1.65}
+.offer-benefits article h3{font-size:1.16rem}
+.micro-note{font-size:.86rem;line-height:1.55}
+.player-topline{font-size:.7rem}
+.player-count{font-size:.7rem}
+.player-title{font-size:1.05rem;line-height:1.35;white-space:normal;overflow:visible;text-overflow:clip}
+.player-caption{font-size:.94rem;line-height:1.5}
+.player-thumb span{font-size:.78rem}
+.gallery-card figcaption{font-size:.86rem;line-height:1.4;padding:26px 10px 10px}
+.review-body strong{display:block;font-size:1.06rem;line-height:1.35}
+.review-body p{font-size:1rem;line-height:1.55}
+.reviews h2{font-size:clamp(1.9rem,3.6vw,3.4rem);line-height:1.02}
+
+/* Нью-Дели: одна секция, подписи отличают приём от поездки */
+.international .india-proof{margin-top:0;padding-top:0;border-top:0}
+.intl-copy{display:grid;gap:12px}
+.international .section-head h2{font-size:clamp(2.1rem,4.2vw,3.8rem);line-height:1.02}
+.india-photo span{font-size:.82rem;line-height:1.45;letter-spacing:.04em;text-transform:none;font-weight:700;padding:14px 14px 12px}
+
+@media(max-width:980px){
+  .hero-media-inner{max-width:360px;grid-template-columns:1fr}
+  .hero-player-wrap{max-width:100%}
+}
+@media(max-width:760px){
+  .hero-split .hero-utp{font-size:clamp(1.12rem,4.9vw,1.36rem)}
+  .hero-video-caption{font-size:.9rem}
+  .player-title{font-size:1rem}
+  .player-caption{font-size:.9rem}
+  .reviews h2{font-size:clamp(1.7rem,7.6vw,2.4rem)}
+}

@@ -178,7 +178,9 @@ def check_data() -> None:
         "owz7uufpqn",
         "1Uwgw4H63icdAyCDCQTN-lrHfWUQ8jTlC",
         "Организации,<br><em>которые нам доверяют.</em>",
-        "ITC Maurya",
+        "Taj Mahal New Delhi",
+        "НЬЮ-ДЕЛИ, ИНДИЯ · 2023",
+        "РЕАЛЬНЫЕ ЭМОЦИИ",
         "Повора",
         "Рух —",
     ]:
@@ -186,20 +188,25 @@ def check_data() -> None:
             fail(f"config.js missing expected v4 token: {token}")
     if "скидк" in config.lower():
         fail("config.js contains discount copy")
-    for bad in ["30-лет", "30 лет", "~100 посольств", "100 посольств", "Повара"]:
+    for bad in ["30-лет", "30 лет", "~100 посольств", "100 посольств", "Повара", "ITC Maurya", "Гипотеза, которую мы проверяем", "салата"]:
         if bad in config:
             fail(f"config.js contains forbidden/unconfirmed text: {bad}")
+
+    index = read("index.html")
+    for bad in ["ITC Maurya", "Мы были там", "Вот доказательства", "hero-poster-card", "show-poster", "hero-salad"]:
+        if bad in index:
+            fail(f"index.html contains obsolete text/markup: {bad}")
 
     gallery = read("assets/js/gallery-data.js")
     sources = re.findall(r'src: "(assets/media/blaze-main-4/photos/[^"]+)"', gallery)
     tall = re.findall(r'orientation: "tall"', gallery)
     wide = re.findall(r'orientation: "wide"', gallery)
-    if len(sources) != 102:
-        fail(f"gallery-data.js has {len(sources)} items, expected 102")
-    if len(set(sources)) != 102:
+    if len(sources) != 110:
+        fail(f"gallery-data.js has {len(sources)} items, expected 110")
+    if len(set(sources)) != 110:
         fail("gallery-data.js contains duplicate photo paths")
-    if len(tall) != 86 or len(wide) != 16:
-        fail(f"gallery orientation counts are {len(tall)}/{len(wide)}, expected 86/16")
+    if len(tall) != 90 or len(wide) != 20:
+        fail(f"gallery orientation counts are {len(tall)}/{len(wide)}, expected 90/20")
     for src in sources:
         if not (DIST / src).is_file():
             fail(f"gallery photo missing from dist: {src}")

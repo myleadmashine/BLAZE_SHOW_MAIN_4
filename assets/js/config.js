@@ -33,13 +33,12 @@ window.BLAZE_MAIN4_CONFIG = {
     eyebrow: "BLAZE SHOW · АЛМАТЫ",
     title: "ЗВЁЗДЫ БОЛЛИВУДА",
     titleAccent: "В АЛМАТЫ",
-    utp: "Пригласите шоу «Звёзды Болливуда» на свой праздник — и превратите гостей в участников яркого индийского шоу!",
-    lead: "Живая индийская атмосфера, сценическое выступление и интерактив, к которому хочется присоединиться. Гости не просто смотрят, а становятся частью происходящего.",
-    saladNote: "Гипотеза, которую мы проверяем на каждом зале: интерактив на гостя может стоить меньше порции салата. Это зависит от количества гостей и состава программы — продюсер посчитает на вашем мероприятии.",
+    utp: "Пригласите индийское шоу на свой праздник — и превратите гостей в участников яркого общего флешмоба!",
+    lead: "Болливуд знаком нескольким поколениям: любимая музыка, яркие образы и движения, которые хочется повторять. По опыту сотен выступлений, в интерактив включается как минимум половина зала — кто-то выходит в круг, а кто-то повторяет движения со своего места. Такой вечер остаётся в памяти надолго.",
     advantages: [
-      { title: "Живой интерактив", text: "Артисты показывают движения, зал подхватывает." },
+      { title: "Живой интерактив", text: "Артисты показывают движения, гости подхватывают." },
       { title: "Участие добровольное", text: "Можно выйти в круг или поддержать со своего места." },
-      { title: "Реальные выступления", text: "Только подтверждённые фото и видео Blaze Show." }
+      { title: "Реальные выступления", text: "Показываем собственные подтверждённые кадры Blaze Show с настоящих мероприятий. Никаких стоковых фотографий и чужих выступлений." }
     ],
     primaryCta: "Подобрать программу",
     secondaryCta: "Смотреть выступление",
@@ -67,8 +66,8 @@ window.BLAZE_MAIN4_CONFIG = {
   offer: {
     eyebrow: "ГЛАВНЫЙ ПРОДУКТ · ЗВЁЗДЫ БОЛЛИВУДА",
     title: "Пусть ваш праздник<br><em>превратится в настоящий Болливуд!</em>",
-    lead: "Представьте: начинается яркое индийское выступление, артисты захватывают внимание зала, музыка задаёт настроение, а затем гости сами начинают повторять движения и подключаться к общей танцевальной сцене.",
-    lead2: "Не нужно иметь танцевальный опыт. Движения показывают на месте, участие добровольное, а механика подстраивается под формат мероприятия.",
+    lead: "Представьте: начинается индийское выступление, музыка захватывает зал, а гости начинают повторять движения — кто-то в кругу, кто-то со своего места.",
+    lead2: "Танцевальный опыт не нужен: движения показывают на месте, участие добровольное.",
     points: [
       { title: "Яркое начало", text: "Выход артистов сразу переключает внимание зала с телефонов и разговоров на сцену." },
       { title: "Вовлечение гостей", text: "Гости не остаются зрителями: кто-то выходит в круг, кто-то подключается со своего места." },
@@ -79,7 +78,7 @@ window.BLAZE_MAIN4_CONFIG = {
     ],
     cta: "Хочу такой праздник",
     secondary: "Сначала посмотреть",
-    note: "Стоимость интерактива на гостя зависит от зала и состава программы. Точный расчёт продюсер делает для вашего мероприятия — без обещаний «дешевле салата» до расчёта."
+    note: "Стоимость зависит от зала, состава программы и количества гостей. Точный расчёт продюсер делает для вашего мероприятия."
   },
 
   stages: {
@@ -117,14 +116,14 @@ window.BLAZE_MAIN4_CONFIG = {
   },
 
   videos: {
-    /* Верхний вертикальный блок: постер 9:16 + плеер 9:16 + карусель. */
+    /* Верхний вертикальный блок: постер 9:16 внутри плеера + карусель из трёх роликов. */
     heroVertical: [
       {
         provider: "wistia",
         id: "fh3sidioha",
         title: "Звёзды Болливуда: индийский флешмоб с гостями",
         caption: "Вертикальный фрагмент · 63 секунды",
-        poster: "assets/media/blaze-main-4/photos/bollywood/1.webp",
+        poster: "assets/media/blaze-main-4/01-bollywood/bollywood-vertical-poster.webp",
         aspectRatio: "9 / 16",
         duration: 63,
         enabled: true
@@ -148,14 +147,14 @@ window.BLAZE_MAIN4_CONFIG = {
         enabled: true
       }
     ],
-    /* Второй блок Болливуда 16:9: постер + карусель «ресторан → зал». */
+    /* Второй блок Болливуда 16:9: постер внутри плеера + карусель «ресторан → зал». */
     showWide: [
       {
         provider: "drive",
         id: "1icfYY_yil5xXlDEQp5OZ8QBkO2TU3Gue",
         title: "Звёзды Болливуда в ресторане",
         caption: "БЛЭЙЗ Видео Звёзды Болливуда ресторан Сят.mp4",
-        poster: "assets/media/blaze-main-4/photos/video/restaurant.webp",
+        poster: "assets/media/blaze-main-4/01-bollywood/bollywood-wide-poster.webp",
         aspectRatio: "16 / 9",
         enabled: true
       },
@@ -203,9 +202,9 @@ window.BLAZE_MAIN4_CONFIG = {
       {
         provider: "wistia",
         id: "oisn3re9ac",
-        title: "Флешстол на Чимбулаке",
-        caption: "Интерактив с гостями от Blaze Show",
-        poster: "assets/media/blaze-main-4/photos/flash-table/10.webp",
+        title: "Флеш-стол на Чимбулаке",
+        caption: "Участники в красных костюмах · снежная площадка",
+        poster: "assets/media/blaze-main-4/photos/video/flash-chimbulak.webp",
         aspectRatio: "9 / 16",
         duration: 57,
         enabled: true
@@ -213,9 +212,9 @@ window.BLAZE_MAIN4_CONFIG = {
       {
         provider: "wistia",
         id: "90274gzmlr",
-        title: "Флешстол в клетчатом",
-        caption: "Гости за разными столами включаются одновременно",
-        poster: "assets/media/blaze-main-4/photos/flash-table/14.webp",
+        title: "Флеш-стол в клетчатом",
+        caption: "Участники в клетчатых костюмах · банкетный зал",
+        poster: "assets/media/blaze-main-4/photos/video/flash-checkered.webp",
         aspectRatio: "9 / 16",
         duration: 55,
         enabled: true
@@ -396,33 +395,29 @@ window.BLAZE_MAIN4_CONFIG = {
     ]
   },
 
-  /* Блок 9. Международный опыт */
+  /* Блок 9. Нью-Дели, Индия · 2023 — единая секция: приём и отдельная поездка */
   international: {
-    eyebrow: "МЕЖДУНАРОДНЫЙ ОПЫТ",
-    title: "Артисты, которые<br><em>представляли Казахстан за рубежом.</em>",
-    lead: "Нам выпала честь представлять Казахстан на международной площадке в Нью-Дели. Октябрь 2023 года. Официальный приём Посольства Республики Казахстан в Индии по случаю Дня Республики Казахстан. Отель ITC Maurya.",
+    eyebrow: "МЕЖДУНАРОДНЫЙ ОПЫТ · РЕАЛЬНЫЕ КАДРЫ",
+    title: "НЬЮ-ДЕЛИ, ИНДИЯ · 2023",
+    lead: "В октябре 2023 года артисты Blaze Show выступили на официальном приёме Посольства Республики Казахстан в Индии по случаю Дня Республики Казахстан. Место проведения — отель Taj Mahal New Delhi.",
+    note: "Здесь — реальные кадры с площадки и отдельные фотографии поездки артистов к Тадж-Махалу.",
     facts: [
       { value: "Нью-Дели, Индия", label: "Официальный приём Посольства Республики Казахстан · октябрь 2023" }
     ],
-    note: "Имена, дипломы и награды публикуем только после подтверждения. На фото — официальный приём, отель ITC Maurya и отдельная поездка артистов к Тадж-Махалу.",
     india: {
-      eyebrow: "ИНДИЯ · 2023 · РЕАЛЬНЫЕ КАДРЫ",
-      title: "Мы были там.<br><em>Вот доказательства.</em>",
-      lead: "Октябрь 2023 года. Официальный приём Посольства Республики Казахстан в Индии по случаю Дня Республики Казахстан в отеле ITC Maurya, Нью-Дели. Ниже — реальные кадры с площадки и отдельная поездка артистов к Тадж-Махалу.",
       video: {
         provider: "drive",
         id: "1o_d0E2IVHksaGbW5eYLikg1r8ZJB58qn",
         title: "Blaze Show в Индии: выступление в Нью-Дели",
-        caption: "Фрагмент выступления, 2023",
+        caption: "Официальный приём · фрагмент выступления, 2023",
         poster: "assets/media/blaze-main-4/photos/video/india.webp",
         aspectRatio: "9 / 16",
         enabled: true
       },
       photos: [
-        { src: "assets/media/blaze-main-4/photos/india/reception-flag.webp", caption: "Приём Посольства Казахстана · Нью-Дели, октябрь 2023", alt: "Артисты Blaze Show и гости с флагом Индии на приёме в Нью-Дели", orientation: "wide" },
-        { src: "assets/media/blaze-main-4/photos/india/reception-new-delhi.webp", caption: "Отель ITC Maurya · официальный приём", alt: "Артисты Blaze Show на официальном приёме в отеле ITC Maurya", orientation: "wide" },
-        { src: "assets/media/blaze-main-4/photos/india/taj-mahal-trip.webp", caption: "Тадж-Махал · поездка артистов", alt: "Артисты Blaze Show на фоне Тадж-Махала", orientation: "tall" },
-        { src: "assets/media/blaze-main-4/photos/india/itc-maurya.webp", caption: "Отель ITC Maurya · Нью-Дели", alt: "Артисты Blaze Show у отеля ITC Maurya в Нью-Дели", orientation: "tall" }
+        { src: "assets/media/blaze-main-4/photos/india/reception-flag.webp", caption: "Официальный приём · Нью-Дели, октябрь 2023", alt: "Артисты Blaze Show и гости на официальном приёме в Нью-Дели", orientation: "wide" },
+        { src: "assets/media/blaze-main-4/photos/india/reception-new-delhi.webp", caption: "Официальный приём · отель Taj Mahal New Delhi", alt: "Артисты Blaze Show на официальном приёме в отеле Taj Mahal New Delhi", orientation: "wide" },
+        { src: "assets/media/blaze-main-4/photos/india/taj-mahal-trip.webp", caption: "Отдельная поездка · Тадж-Махал", alt: "Отдельная поездка артистов Blaze Show к Тадж-Махалу", orientation: "tall" }
       ]
     },
     cta: "Обсудить программу"
@@ -532,52 +527,34 @@ window.BLAZE_MAIN4_CONFIG = {
 
   reviews: {
     eyebrow: "ОТЗЫВЫ КЛИЕНТОВ",
-    title: "Пять видео.<br><em>Без сценария.</em>",
-    lead: "Гости делятся впечатлениями после праздника. Видео выступлений остаются в видеогалерее, здесь — только отзывы.",
-    note: "Один отзыв снят на площадке, четыре — вертикальные видео из архива Blaze Show. Новые ролики добавляем только после проверки содержания.",
+    title: "РЕАЛЬНЫЕ ЭМОЦИИ<br><em>ПОСЛЕ ИНДИЙСКОГО ФЛЕШМОБА</em>",
+    lead: "Ощущения и живые эмоции людей, которые увидели индийский флешмоб вживую и сами стали частью праздника. Только настоящие впечатления участников — без подстановок.",
+    note: "В блоке только видеоотзывы. Обложки — реальные кадры из этих же роликов.",
     items: [
       {
         provider: "drive",
         id: "1Uwgw4H63icdAyCDCQTN-lrHfWUQ8jTlC",
-        title: "Видеоотзыв участника шоу",
-        caption: "Гость делится впечатлениями после праздника",
-        poster: "assets/media/blaze-main-4/photos/video/review-1.webp",
-        aspectRatio: "9 / 16",
-        enabled: true
-      },
-      {
-        provider: "wistia",
-        id: "7bjmxjnqsf",
-        title: "Флэшмоб Индия · отзыв 1",
-        caption: "Видеоотзыв гостя",
-        poster: "assets/media/blaze-main-4/01-bollywood/bollywood-01.webp",
+        title: "Видеоотзыв после индийского флешмоба",
+        caption: "Гостья делится впечатлениями после праздника",
+        poster: "assets/media/blaze-main-4/photos/reviews/review-01.webp",
         aspectRatio: "9 / 16",
         enabled: true
       },
       {
         provider: "wistia",
         id: "ioph7lksed",
-        title: "Флэшмоб Индия · отзыв 2",
-        caption: "Видеоотзыв гостя",
-        poster: "assets/media/blaze-main-4/photos/bollywood/1.webp",
+        title: "Впечатления гостьи: индийский флешмоб",
+        caption: "Живой отзыв участницы",
+        poster: "assets/media/blaze-main-4/photos/reviews/review-03.webp",
         aspectRatio: "9 / 16",
         enabled: true
       },
       {
         provider: "wistia",
         id: "ormmw7bfpu",
-        title: "Флэшмоб Индия · отзыв 9",
-        caption: "Видеоотзыв гостя",
-        poster: "assets/media/blaze-main-4/photos/bollywood/24.webp",
-        aspectRatio: "9 / 16",
-        enabled: true
-      },
-      {
-        provider: "wistia",
-        id: "sx1i8mpjne",
-        title: "Флэшмоб Индия · отзыв 12",
-        caption: "Видеоотзыв гостя",
-        poster: "assets/media/blaze-main-4/01-bollywood/bollywood-guests.webp",
+        title: "Отзыв гостей после праздника",
+        caption: "Гости делятся эмоциями после индийского флешмоба",
+        poster: "assets/media/blaze-main-4/photos/reviews/review-04.webp",
         aspectRatio: "9 / 16",
         enabled: true
       }

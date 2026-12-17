@@ -249,6 +249,50 @@ Audit notes preserved from the source review:
   390×844 hero and result. Details and exact numbers are in
   `11-test-and-qa-report-v4.md`.
 
+## Owner review round 1 (17.12.2026, branch `fix/owner-review-1`)
+
+- Section order now follows the owner's review: hero → show 16:9 → reviews →
+  offer → three stages → batyrs → interactives → carnival → povara → dances →
+  ruh → corporate → New Delhi → gallery → packages → booking → quiz →
+  general-videos → FAQ. The three stages stay above batyrs.
+- Hero: the separate static poster card was removed; the 9:16 poster is now
+  the cover inside the vertical player. All three `heroVertical` videos sit
+  in a visible 3-up thumbnail row below the player and were verified
+  selectable/playable. Show 16:9: the separate static card was removed and
+  the wide poster is the in-player cover; two `showWide` videos are available
+  (no third source exists, nothing invented).
+- Hero copy: offer and short description replaced, “hypothesis”/salad wording
+  and any all-guests-will-dance promise removed, the three required advantages
+  kept, date mini-form and lower CTA preserved. Longer repeated paragraphs in
+  hero/offer/carnival shortened.
+- Typography: base copy 17.98–19.44 px on desktop widths (1024–1440), 17.6 px
+  on mobile (390–768); stronger player/gallery captions and headings.
+- Reviews: new heading “РЕАЛЬНЫЕ ЭМОЦИИ ПОСЛЕ ИНДИЙСКОГО ФЛЕШМОБА” and owner
+  description. Only three genuine video reviews remain (Drive
+  `1Uwgw4H63icdAyCDCQTN-lrHfWUQ8jTlC`, Wistia `ioph7lksed`,
+  Wistia `ormmw7bfpu`) with unique real-frame covers extracted from those
+  videos (`photos/reviews/review-01/03/04.webp`). Wistia `7bjmxjnqsf` and
+  `sx1i8mpjne` were removed and reported as non-review promo/engagement clips.
+- Flash-table: `oisn3re9ac` is titled “Флеш-стол на Чимбулаке” with the real
+  red-costume still `photos/video/flash-chimbulak.webp`; `90274gzmlr` is
+  “Флеш-стол в клетчатом” with the real checkered-costume still
+  `photos/video/flash-checkered.webp`. Videos untouched. Added 3 real
+  red-costume photos (`red-01..03.webp`) to the gallery and clarified the 8
+  checkered captions.
+- India: merged into one section “НЬЮ-ДЕЛИ, ИНДИЯ · 2023”, venue corrected to
+  Taj Mahal New Delhi, 2 official-reception photos + 1 separate Taj Mahal trip
+  photo with distinct labels; ITC Maurya sign photo excluded.
+- Dance media: restored 3 Kazakh photos (`kazakh-01..03.webp`, 6 total) and
+  2 boogie-woogie photos (`boogie-01..02.webp`, 4 total). Spanish 54–59 were
+  visually confirmed as Spanish (flamenco-style) and stay in `spanish`
+  (10 total); lezginka 2. No cross-category duplicates. Gallery total 110
+  (90 tall + 20 wide), 16 filters.
+- Checks: 29/29 Node tests, build OK, verify OK, Playwright 210 pass / 0 fail
+  across 1440/1280/1024/768/390 (order, posters inside players, play/stop,
+  3 vertical + 2 horizontal videos, single active player, reviews, Flash-table
+  covers, fonts, no overflow, gallery/filters, 0 JS/console/local network
+  errors).
+
 ## Remaining blockers / decisions
 
 1. No authoritative batyr clan registry or tamga images; current UX uses
@@ -257,10 +301,12 @@ Audit notes preserved from the source review:
 2. Exact GORA 5U definition is absent; project 5U formulation is used and
    documented as such.
 3. Sixth interactive name is unconfirmed; only confirmed names are shown.
-4. “Salad price” calculation data is absent; kept as a hypothesis only.
+4. “Hypothesis/salad price” wording was removed from the offer in owner-review
+   round 1; pricing is calculated individually for each event.
 5. No confirmed corporate event photos; only the real logo strip is shown.
-6. India is limited to confirmed facts (October 2023 Embassy reception at ITC
-   Maurya, New Delhi; Taj Mahal as a separate trip).
+6. India is limited to confirmed facts (October 2023 Embassy reception at Taj
+   Mahal New Delhi; Taj Mahal as a separate trip). The ITC Maurya sign photo
+   is excluded from the merged section.
 7. Tracking IDs are empty placeholders; they must be filled with confirmed
    values when real counters are connected. The site is published with empty
    IDs by design, and the analytics event queue works.
