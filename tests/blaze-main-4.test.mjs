@@ -140,11 +140,11 @@ test('standalone script paths and minimal shared config are correct', () => {
   assert.ok(!read('assets/js/gallery-data.js').includes('../media/'));
 });
 
-test('gallery has 102 unique real photos with 86 tall before 16 wide', () => {
-  assert.equal(gallery.length, 102);
-  assert.equal(new Set(gallery.map(item => item.src)).size, 102);
-  assert.equal(gallery.filter(item => item.orientation === 'tall').length, 86);
-  assert.equal(gallery.filter(item => item.orientation === 'wide').length, 16);
+test('gallery has 110 unique real photos with 90 tall before 20 wide', () => {
+  assert.equal(gallery.length, 110);
+  assert.equal(new Set(gallery.map(item => item.src)).size, 110);
+  assert.equal(gallery.filter(item => item.orientation === 'tall').length, 90);
+  assert.equal(gallery.filter(item => item.orientation === 'wide').length, 20);
   for (const item of gallery) {
     assert.ok(item.src.startsWith('assets/media/blaze-main-4/photos/'), item.src);
     assert.ok(fs.existsSync(path.join(DIST, item.src)), `missing ${item.src}`);
@@ -152,14 +152,14 @@ test('gallery has 102 unique real photos with 86 tall before 16 wide', () => {
     assert.ok(item.enabled !== false, item.src);
   }
   const sorted = gallery.slice().sort((a, b) => Number(a.orientation === 'wide') - Number(b.orientation === 'wide'));
-  assert.ok(sorted.slice(0, 86).every(item => item.orientation === 'tall'));
-  assert.ok(sorted.slice(86).every(item => item.orientation === 'wide'));
+  assert.ok(sorted.slice(0, 90).every(item => item.orientation === 'tall'));
+  assert.ok(sorted.slice(90).every(item => item.orientation === 'wide'));
   const counts = {};
   for (const item of gallery) counts[item.category] = (counts[item.category] || 0) + 1;
   assert.deepEqual(counts, {
-    carnival: 4, lezginka: 2, bollywood: 7, 'flash-table': 8, repeat: 3,
-    batyrs: 13, povara: 2, ruh: 12, kazakh: 3, classical: 6,
-    barocco: 5, antre: 11, latina: 14, spanish: 10, 'boogie-woogie': 2
+    carnival: 4, lezginka: 2, bollywood: 7, 'flash-table': 11, repeat: 3,
+    batyrs: 13, povara: 2, ruh: 12, kazakh: 6, classical: 6,
+    barocco: 5, antre: 11, latina: 14, spanish: 10, 'boogie-woogie': 4
   });
 });
 
@@ -193,11 +193,11 @@ test('video carousels, reviews and real logos are preserved', () => {
     ['youtube:wMjaOZtEwvs', 'wistia:owz7uufpqn', 'wistia:4nnek73dvf',
       'wistia:3qq20rqm23', 'drive:1ZsJanwUxkcINt2Io-B5vJA7XYfUHEZe6'].join(',')
   );
-  assert.equal(config.reviews.items.length, 5);
+  assert.equal(config.reviews.items.length, 3);
   assert.equal(
     config.reviews.items.map(v => `${v.provider}:${v.id}`).join(','),
-    ['drive:1Uwgw4H63icdAyCDCQTN-lrHfWUQ8jTlC', 'wistia:7bjmxjnqsf',
-      'wistia:ioph7lksed', 'wistia:ormmw7bfpu', 'wistia:sx1i8mpjne'].join(',')
+    ['drive:1Uwgw4H63icdAyCDCQTN-lrHfWUQ8jTlC',
+      'wistia:ioph7lksed', 'wistia:ormmw7bfpu'].join(',')
   );
   assert.equal(config.corporate.logos.length, 6);
   for (const logo of config.corporate.logos) {
@@ -219,15 +219,23 @@ test('Ruh and Povara sections use real photos and the approved spelling', () => 
   assert.ok(!text.includes('Повара'));
 });
 
-test('India keeps only confirmed 2023 Embassy reception and separate Taj Mahal trip', () => {
+test('India is one merged section with Taj Mahal New Delhi and separate trip labels', () => {
   const india = `${config.international.title} ${config.international.lead} ${JSON.stringify(config.international.facts)} ${JSON.stringify(config.international.india)}`;
-  for (const token of ['октябрь 2023', 'Посольства Республики Казахстан', 'ITC Maurya', 'Нью-Дели', 'Тадж-Махал']) {
+  for (const token of ['октябрь 2023', 'Посольства Республики Казахстан', 'Taj Mahal New Delhi', 'Нью-Дели', 'Тадж-Махал', 'Официальный приём', 'Отдельная поездка']) {
     assert.ok(india.toLowerCase().includes(token.toLowerCase()), `missing India fact: ${token}`);
   }
-  for (const bad of ['30-лет', '30 лет', '~100 посольств', '100 посольств', 'юбилей посольства']) {
-    assert.ok(!india.toLowerCase().includes(bad.toLowerCase()), `unconfirmed India text: ${bad}`);
+  for (const bad of ['ITC Maurya', '30-лет', '30 лет', '~100 посольств', '100 посольств', 'юбилей посольства', 'Мы были там', 'Вот доказательства']) {
+    assert.ok(!india.toLowerCase().includes(bad.toLowerCase()), `unconfirmed/old India text: ${bad}`);
   }
-  assert.equal(config.international.india.photos.length, 4);
+  const html = read('index.html');
+  assert.ok(!html.includes('ITC Maurya'));
+  assert.ok(!html.includes('Мы были там'));
+  assert.ok(!html.includes('Вот доказательства'));
+  assert.equal((html.match(/id="international"/g) || []).length, 1);
+  assert.equal((html.match(/id="india"/g) || []).length, 1);
+  assert.equal(config.international.title, 'НЬЮ-ДЕЛИ, ИНДИЯ · 2023');
+  assert.equal(config.international.india.photos.length, 3);
+  assert.ok(!config.international.india.photos.some(p => p.src.includes('itc-maurya')));
 });
 
 test('quiz, batyr branch, 28 suggestions and empty tracking IDs are preserved', () => {
@@ -314,9 +322,127 @@ test('hero, sections and explainer blocks are present in the standalone HTML', (
     assert.ok(html.includes(`id="${id}"`), `missing #${id}`);
   }
   assert.equal(config.hero.advantages.length, 3);
-  assert.ok(html.includes('bollywood-vertical-poster.webp'));
-  assert.equal(config.videos.heroVertical[0].poster, 'assets/media/blaze-main-4/photos/bollywood/1.webp');
+  assert.ok(!html.includes('hero-poster-card'));
+  assert.ok(!html.includes('show-poster'));
+  assert.ok(!html.includes('hero-salad'));
+  assert.equal(config.videos.heroVertical[0].poster, 'assets/media/blaze-main-4/01-bollywood/bollywood-vertical-poster.webp');
+  assert.equal(config.videos.showWide[0].poster, 'assets/media/blaze-main-4/01-bollywood/bollywood-wide-poster.webp');
   assert.equal(config.videos.heroBackground.poster, 'assets/media/blaze-main-4/01-bollywood/hero-horizontal.webp');
+});
+
+test('first sections follow the approved order and stages stay above batyrs', () => {
+  const html = read('index.html');
+  const ids = ['hero', 'show', 'reviews', 'offer', 'how', 'batyrs', 'interactives',
+    'carnival', 'povara', 'dances', 'ruh', 'corporate', 'international', 'gallery',
+    'packages', 'booking', 'quiz', 'general-videos', 'faq'];
+  const positions = ids.map(id => html.indexOf(`id="${id}"`));
+  assert.ok(positions.every(pos => pos >= 0), 'every ordered section must exist');
+  assert.deepEqual(positions.slice().sort((a, b) => a - b), positions, `section order is wrong: ${ids.join(' → ')}`);
+  const batyrsPos = html.indexOf('id="batyrs"');
+  for (const title of ['Яркое начало', 'Вовлечение гостей', 'Понятные движения', 'Совместный финал']) {
+    assert.ok(html.indexOf(title) > 0 && html.indexOf(title) < batyrsPos, `${title} must stay above batyrs`);
+  }
+  for (const stage of ['Артисты забирают внимание', 'Гости пробуют без риска', 'Вечер получает общий финал']) {
+    assert.ok(config.stages.items.some(item => item.title === stage), `missing stage: ${stage}`);
+  }
+});
+
+test('hero and show posters live inside players and all three hero videos are available', () => {
+  assert.equal(config.videos.heroVertical.length, 3);
+  assert.ok(config.videos.heroVertical.every(v => v.enabled !== false && v.poster));
+  assert.equal(config.videos.heroVertical[2].id, '1wIopZJnrHW4vJkCV2DdThWB-oyhYEKcn');
+  assert.ok(fs.existsSync(path.join(DIST, config.videos.heroVertical[2].poster)));
+  for (const video of [...config.videos.heroVertical, ...config.videos.showWide]) {
+    assert.ok(fs.existsSync(path.join(DIST, video.poster)), `missing player cover ${video.poster}`);
+  }
+  assert.equal(config.videos.showWide.length, 2);
+  assert.ok(config.videos.showWide.every(v => v.enabled !== false && v.poster));
+  const app = read('assets/js/app.js');
+  assert.ok(app.includes('frameMarkup'));
+  assert.ok(app.includes('player-poster'));
+  assert.ok(app.includes('player-thumbs'));
+  assert.ok(app.indexOf('class="player-poster"') > app.indexOf('class="player-frame"'), 'poster must be rendered inside player-frame');
+  const html = read('index.html');
+  assert.equal((html.match(/class="[^"]*hero-poster-card/g) || []).length, 0);
+  assert.equal((html.match(/class="[^"]*show-poster/g) || []).length, 0);
+});
+
+test('hero copy removes hypothesis and salad wording and keeps three advantages', () => {
+  const text = JSON.stringify(config.hero);
+  for (const bad of ['Гипотеза', 'гипотез', 'салата', 'проверяем на каждом зале']) {
+    assert.ok(!text.toLowerCase().includes(bad.toLowerCase()), `hero still contains: ${bad}`);
+  }
+  assert.equal(config.hero.utp, 'Пригласите индийское шоу на свой праздник — и превратите гостей в участников яркого общего флешмоба!');
+  assert.ok(config.hero.lead.startsWith('Болливуд знаком нескольким поколениям'));
+  assert.ok(!/все гости.*танцевать/i.test(text));
+  assert.equal(config.hero.advantages.map(a => a.title).join('|'), 'Живой интерактив|Участие добровольное|Реальные выступления');
+  assert.equal(config.hero.advantages[0].text, 'Артисты показывают движения, гости подхватывают.');
+  assert.ok(config.hero.advantages[2].text.includes('Никаких стоковых фотографий и чужих выступлений'));
+  const html = read('index.html');
+  assert.ok(html.includes('id="hero-mini-form"'));
+  assert.ok(html.includes('Проверить дату'));
+});
+
+test('reviews have the new heading, genuine review IDs and unique real-frame covers', () => {
+  assert.equal(config.reviews.title.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), 'РЕАЛЬНЫЕ ЭМОЦИИ ПОСЛЕ ИНДИЙСКОГО ФЛЕШМОБА');
+  assert.equal(config.reviews.lead, 'Ощущения и живые эмоции людей, которые увидели индийский флешмоб вживую и сами стали частью праздника. Только настоящие впечатления участников — без подстановок.');
+  assert.equal(config.reviews.items.length, 3);
+  const ids = config.reviews.items.map(v => `${v.provider}:${v.id}`);
+  assert.ok(ids.includes('drive:1Uwgw4H63icdAyCDCQTN-lrHfWUQ8jTlC'));
+  assert.ok(!ids.includes('wistia:7bjmxjnqsf'), 'poll/story clip is not a review');
+  assert.ok(!ids.includes('wistia:sx1i8mpjne'), 'promo clip is not a review');
+  const covers = config.reviews.items.map(v => v.poster);
+  assert.equal(new Set(covers).size, covers.length, 'review covers must not repeat');
+  const gallerySources = new Set(gallery.map(item => item.src));
+  for (const cover of covers) {
+    assert.ok(cover.startsWith('assets/media/blaze-main-4/photos/reviews/'), cover);
+    assert.ok(fs.existsSync(path.join(DIST, cover)), `missing review cover ${cover}`);
+    assert.ok(!gallerySources.has(cover), `review cover copied from gallery: ${cover}`);
+  }
+});
+
+test('Flash-table videos and photos are linked to red and checkered costumes', () => {
+  const first = config.videos.interactive.find(v => v.id === 'oisn3re9ac');
+  const second = config.videos.interactive.find(v => v.id === '90274gzmlr');
+  assert.ok(first && first.title.includes('Чимбулак'));
+  assert.equal(first.poster, 'assets/media/blaze-main-4/photos/video/flash-chimbulak.webp');
+  assert.ok(first.caption.toLowerCase().includes('красн'));
+  assert.ok(second && second.title.includes('клетчат'));
+  assert.equal(second.poster, 'assets/media/blaze-main-4/photos/video/flash-checkered.webp');
+  assert.ok(second.caption.toLowerCase().includes('клетчат'));
+  assert.ok(fs.existsSync(path.join(DIST, first.poster)));
+  assert.ok(fs.existsSync(path.join(DIST, second.poster)));
+  const flash = gallery.filter(item => item.category === 'flash-table');
+  assert.equal(flash.length, 11);
+  for (const name of ['red-01.webp', 'red-02.webp', 'red-03.webp']) {
+    const item = flash.find(entry => entry.src.endsWith(`/flash-table/${name}`));
+    assert.ok(item, `missing red flash-table photo ${name}`);
+    assert.ok(item.caption.includes('красные костюмы'));
+  }
+  const checkered = flash.filter(item => item.src.includes('/flash-table/') && !item.src.includes('/red-'));
+  assert.equal(checkered.length, 8);
+  assert.ok(checkered.every(item => item.caption.includes('клетчатом')));
+});
+
+test('dance media keeps categories separate and restores Kazakh and boogie-woogie photos', () => {
+  const byCat = category => gallery.filter(item => item.category === category);
+  assert.equal(byCat('boogie-woogie').length, 4);
+  assert.equal(byCat('kazakh').length, 6);
+  assert.equal(byCat('spanish').length, 10);
+  assert.equal(byCat('lezginka').length, 2);
+  for (const name of ['boogie-01.webp', 'boogie-02.webp']) {
+    assert.ok(byCat('boogie-woogie').some(item => item.src.endsWith(`/boogie-woogie/${name}`)), `missing ${name}`);
+  }
+  for (const name of ['kazakh-01.webp', 'kazakh-02.webp', 'kazakh-03.webp']) {
+    assert.ok(byCat('kazakh').some(item => item.src.endsWith(`/kazakh/${name}`)), `missing ${name}`);
+  }
+  for (const num of ['54', '55', '56', '57', '58', '59']) {
+    assert.ok(byCat('spanish').some(item => item.src.endsWith(`/spanish/${num}.webp`)), `Spanish photo ${num}.webp must stay in spanish`);
+  }
+  const allSources = gallery.map(item => item.src);
+  assert.equal(new Set(allSources).size, allSources.length, 'no cross-category duplicate files');
+  const boogieCovers = byCat('boogie-woogie').map(item => item.src);
+  assert.ok(!boogieCovers.some(src => src.includes('/spanish/')));
 });
 
 test('analytics hooks for page, video, gallery, quiz and WhatsApp remain in app/quiz', () => {

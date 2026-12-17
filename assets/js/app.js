@@ -442,8 +442,12 @@
 
     show(index, userInitiated) {
       const next = clamp(index, 0, this.items.length - 1);
-      if (next === this.index) return;
+      if (next === this.index) {
+        if (userInitiated) stopOtherStages(this);
+        return;
+      }
       this.stop();
+      stopOtherStages(this);
       this.index = next;
       this.render();
       if (userInitiated) {
